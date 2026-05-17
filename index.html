@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+          '알코올 함유 감기약'
+        ],
+        reason: '간 독성 위험이 증가할 수 있습니다.'
+      },
+      stomach: {
+        disease: '위궤양 / 위염',
+        avoid: [
+          '이부프로펜',
+          '아스피린',
+          '공복 복용 진통제'
+        ],
+        reason: '위 점막 손상 및 출혈 위험이 있습니다.'
+      }
+    };
+
+    const select = document.getElementById('diseaseSelect');
+    const result = document.getElementById('result');
+
+    select.addEventListener('change', () => {
+      const selected = select.value;
+
+      if (!selected) {
+        result.style.display = 'none';
+        return;
+      }
+
+      const info = medicineData[selected];
+
+      result.innerHTML = `
+        <div class="badge">선택 질환: ${info.disease}</div>
+
+        <h3>🚫 피해야 하는 의약품 / 성분</h3>
+        <ul>
+          ${info.avoid.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+
+        <div class="warning">
+          <strong>주의 이유:</strong><br>
+          ${info.reason}
+        </div>
+      `;
+
+      result.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

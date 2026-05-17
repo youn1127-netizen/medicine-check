@@ -1,0 +1,15 @@
+<!-- =========================
+파일명: manifest.json
+========================= -->
+
+<!--
+{
+  "name": "만성질환 의약품 안내",
+  "short_name": "의약품안내",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": []
+}
+-->
